@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Gestion Produits Informatique</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f5f5f5;
+    padding: 20px;
+}
+
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+}
+
+.form {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+input {
+    padding: 8px;
+    margin: 5px;
+}
+
+button {
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px,1fr));
+    gap: 15px;
+}
+
+.product {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.product img {
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+}
+
+.total {
+    margin-top: 20px;
+    font-size: 20px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🖥️ Produits Informatique</h1>
+
+<div class="form">
+    <input type="text" id="name" placeholder="Nom du produit">
+    <input type="number" id="price" placeholder="Prix">
+    <input type="text" id="image" placeholder="URL image">
+    <button onclick="addProduct()">Ajouter</button>
+</div>
+
+<div class="products" id="productList"></div>
+
+<div class="total">
+    Total: <span id="totalPrice">0</span> DH
+</div>
+
+</div>
+
+<script>
+
+let products = [];
+
+function addProduct() {
+    let name = document.getElementById("name").value;
+    let price = parseFloat(document.getElementById("price").value);
+    let image = document.getElementById("image").value;
+
+    if (!name || !price || !image) {
+        alert("Remplir tous les champs");
+        return;
+    }
+
+    let product = {
+        id: Date.now(),
+        name,
+        price,
+        image,
+        selected: false
+    };
+
+    products.push(product);
+    displayProducts();
+
+    // reset inputs
+    document.getElementById("name").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("image").value = "";
+}
+
+function displayProducts() {
+    let list = document.getElementById("productList");
+    list.innerHTML = "";
+
+    products.forEach(p => {
+        list.innerHTML += `
+        <div class="product">
+            <img src="${p.image}">
+            <h3>${p.name}</h3>
+            <p>${p.price} DH</p>
+            <input type="checkbox" onchange="toggleSelect(${p.id})"> Sélectionner
+            <br><br>
+            <button onclick="deleteProduct(${p.id})">Supprimer</button>
+        </div>
+        `;
+    });
+
+    calculateTotal();
+}
+
+function deleteProduct(id) {
+    products = products.filter(p => p.id !== id);
+    displayProducts();
+}
+
+function toggleSelect(id) {
+    products = products.map(p => {
+        if (p.id === id) {
+            p.selected = !p.selected;
+        }
+        return p;
+    });
+
+    calculateTotal();
+}
+
+function calculateTotal() {
+    let total = 0;
+
+    products.forEach(p => {
+        if (p.selected) {
+            total += p.price;
+        }
+    });
+
+    document.getElementById("totalPrice").innerText = total;
+}
+
+</script>
+
+</body>
+</html>
