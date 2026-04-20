@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DIGITAL JAB</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial;
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  text-align: center;
+  color: white;
+}
+
+/* 🔥 لوغو */
+.logo {
+  width: 100px;
+  margin-top: 15px;
+}
+
+/* العنوان */
+h1 {
+  color: #00eaff;
+  margin: 5px;
+}
+
+/* صورة Canva */
+.banner {
+  width: 90%;
+  border-radius: 20px;
+  margin: 15px auto;
+  display: block;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+/* النص */
+.desc {
+  padding: 10px;
+  font-size: 16px;
+}
+
+/* الكروت */
+.card {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 20px;
+  padding: 20px;
+  margin: 15px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+/* الثمن */
+.price {
+  color: yellow;
+  font-size: 28px;
+  margin: 10px;
+}
+
+/* الزر */
+button {
+  background: #25D366;
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔥 لوغو -->
+<img src="logo.png" class="logo">
+<h1>🔥 DIGITAL JAB</h1>
+
+<!-- 📸 صورة Canva -->
+<img src="./canva.jpg">
+
+<!-- ✨ وصف -->
+<div class="desc">
+🔥 أفضل عرض Canva Pro فالمغرب 🎨<br>
+⚡ تفعيل سريع + ضمان<br>
+💯 تصاميم احترافية بلا حدود
+</div>
+
+<!-- 💳 العرض 1 -->
+<div class="card">
+  <h2>Canva Pro</h2>
+  <p>اشتراك سنة واحدة</p>
+  <p class="price">19 DH</p>
+  <button onclick="buy('سنة واحدة 19DH')">شراء عبر واتساب</button>
+</div>
+
+<!-- 💳 العرض 2 -->
+<div class="card">
+  <h2>Canva Pro</h2>
+  <p>اشتراك مدى الحياة</p>
+  <p class="price">29 DH</p>
+  <button onclick="buy('مدى الحياة 29DH')">شراء عبر واتساب</button>
+</div>
+
+<script>
+function buy(offre) {
+  let phone = "212710765416";
+  let message = "سلام، بغيت نشري Canva Pro: " + offre;
+  let url = "https://wa.me/" + phone + "?text=" + encodeURIComponent(message);
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
